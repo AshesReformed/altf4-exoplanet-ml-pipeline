@@ -42,16 +42,9 @@ src/
   eda.py                    Exploratory analysis and plots
   pipeline.py               Pipeline orchestration
 tests/                      Automated tests
-outputs/
-  exoplanets.db             SQLite database used by the dashboard
-  exoplanets.csv            Validated records
-  rejected_records.csv      Rejected records and reasons
-  pipeline_summary.json     Latest pipeline summary
-  eda_findings.txt           EDA findings
-  plots/                    Generated EDA plots
+outputs/                    Files generated after running the run_pipeline
 run_pipeline.py             Pipeline entry point
 requirements.txt            Dashboard dependencies
-requirements-pipeline.txt   Local pipeline and test dependencies
 vercel.json                 Vercel configuration
 pytest.ini                  Pytest configuration
 README.md
@@ -59,7 +52,7 @@ README.md
 
 ## Run locally
 
-Create and activate a virtual environment:
+Create and activate a virtual environment (Recommended):
 
 ```bash
 python -m venv .venv
