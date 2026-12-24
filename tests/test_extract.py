@@ -1,3 +1,4 @@
+
 from unittest.mock import Mock
 
 import pytest
@@ -33,4 +34,28 @@ def test_request_records_reports_http_errors(monkeypatch, settings):
     monkeypatch.setattr("src.extract.requests.get", lambda *args, **kwargs: response)
 
     with pytest.raises(RuntimeError, match="NASA API returned HTTP"):
+        request_records(settings)
+
+
+def test_request_records_reports_timeout(monkeypatch, settings):
+    import requests
+
+    def mock_get(*args, **kwargs):
+        raise requests.exceptions.Timeout("Request timed out")
+
+    monkeypatch.setattr("src.extract.requests.get", mock_get)
+
+    with pytest.raises(RuntimeError, match="NASA API request timed out"):
+        request_records(settings)
+
+
+def test_request_records_reports_connection_error(monkeypatch, settings):
+    import requests
+
+    def mock_get(*args, **kwargs):
+        raise requests.exceptions.ConnectionError("Connection refused")
+
+    monkeypatch.setattr("src.extract.requests.get", mock_get)
+
+    with pytest.raises(RuntimeError, match="Could not connect to NASA API"):
         request_records(settings)
