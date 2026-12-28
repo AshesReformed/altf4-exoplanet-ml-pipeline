@@ -18,7 +18,7 @@ class Settings(BaseSettings):
         frozen=True,
     )
 
-    nasa_tap_url: AnyHttpUrl = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
+    nasa_tap_url: AnyHttpUrl
     nasa_table: str = "pscomppars"
     request_timeout: int = Field(default=60, gt=0, le=600)
 
