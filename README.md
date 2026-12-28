@@ -2,7 +2,7 @@
 
 Project 1 of the ALT-F4 exoplanet pipeline. This project extracts confirmed exoplanet data from the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), validates and cleans the records, stores them in SQLite and CSV, and performs exploratory data analysis (EDA).
 
-**Live dashboard:** https://altf4-exoplanet-ml-pipeline.vercel.app/  
+**Live dashboard:** https://altf4-exoplanet-ml-pipeline-chi.vercel.app/ 
 **Repository:** https://github.com/AshesReformed/altf4-exoplanet-ml-pipeline
 
 This project prepares the dataset for the later classification projects. It does not train a machine-learning model.
