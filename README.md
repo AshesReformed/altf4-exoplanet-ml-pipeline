@@ -50,43 +50,6 @@ pytest.ini                  Pytest configuration
 README.md
 ```
 
-## Run locally
-
-Create and activate a virtual environment (Recommended):
-
-```bash
-python -m venv .venv
-```
-
-**Windows**
-```bash
-.venv\Scripts\activate
-```
-
-**macOS / Linux**
-```bash
-source .venv/bin/activate
-```
-
-Install the pipeline dependencies and run the ETL and EDA:
-
-```bash
-pip install -r requirements-pipeline.txt
-python run_pipeline.py
-```
-
-Run the automated tests:
-
-```bash
-python -m pytest -v
-```
-
-Run the dashboard locally:
-
-```bash
-python api/index.py
-```
-
 ## Outputs and deployment
 
 The pipeline writes its database, CSV files, summary, findings and plots to `outputs/`. The Vercel dashboard reads the committed SQLite database; it does not fetch fresh NASA data during a web request.
